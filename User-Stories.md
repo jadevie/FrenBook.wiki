@@ -1,5 +1,3 @@
-# User Stories
-
 ## Users
 
 ### Sign Up
@@ -37,5 +35,16 @@
   * While on any page of the site:
     * I can log out of my account and be redirected to homepage.
       * So that I can easily log out to keep my information secure.
+
+---
+### Post
+* As a logged in user, I would be able to see all feeds from my friends by scrolling down the page.
+* I would want to see photos and comments from posts.
+* I would be able to share my thoughts in my page by creating a post or commenting in other friends' posts.
+* I would want to be able to update my post and delete it as I want to
+
+---
+### Comment
+As a logged in user, I want to be able to see all the comments in the post. I can be able to comment, edit my comment and delete it anytime I want.
 
 ---
