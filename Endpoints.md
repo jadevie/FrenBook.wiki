@@ -181,3 +181,450 @@ Body:
 </details>
 
 <br>
+
+## Posts
+
+<details>
+<summary style="font-size: 18px; font-weight: 500">CREATE: Create a post: <code>POST /api/posts</code></summary><br>
+The user must be logged in to post.
+
+Request
+
+```javascript
+Content-Type: "application/x-www-form-urlencoded",
+Body:
+{
+  "body": "Today is a nice day for a walk."
+}
+```
+
+---
+
+Response
+
+```javascript
+Status: 201,
+Content-Type: "application/json",
+Body:
+{
+  "id": 1,
+  "user_id": 1,
+  "body": "Today is a nice day for a walk."
+}
+```
+
+<details>
+<summary>Errors</summary><br>
+
+Body validation error
+
+```javascript
+Status: 400,
+Content-Type: "application/json",
+Body:
+{
+  "message": "Validation Error",
+  "statusCode": 400,
+  "errors": {
+    "body": "Body is required",
+  }
+}
+```
+<summary>Errors</summary><br>
+Authentication errors
+```javascript
+Status: 400,
+Content-Type: "application/json",
+Body:
+{
+    "errors": {
+        "message": "You have to log in to post"
+    }
+}
+```
+</details>
+</details>
+
+<details>
+    <summary style="font-size: 18px; font-weight: 500">READ: Get a post: <code>GET /api/posts/:post_id</code></summary><br>
+
+Response
+
+```javascript
+Status: 200,
+Content-Type: "application/json",
+Body:
+{
+    {
+        "id": 1,
+        "user_id": 1,
+        "body": "Today is a nice day for a walk."
+    }
+}
+```
+</details>
+
+<details>
+<summary style="font-size: 18px; font-weight: 500">UPDATE: Update a post: <code>PUT /api/posts/:post_id</code></summary><br>
+
+The user must be logged in to update post.
+
+Request:
+
+```javascript
+Content-Type: "application/x-www-form-urlencoded",
+Body:
+{
+   "body": "Today is a warm day."
+}
+```
+
+---
+
+Response:
+
+```javascript
+Status: 200,
+Content-Type: "application/json",
+Body:
+{
+  "id": 1,
+  "user_id": 1,
+  "body": "Today is a nice day for a walk."
+}
+```
+
+</details>
+
+<details>
+<summary>Errors</summary><br>
+Body validation error
+
+```javascript
+Status: 400,
+Content-Type: "application/json",
+Body:
+{
+  "message": "Validation Error",
+  "statusCode": 400,
+  "errors": {
+    "body": "Body is required",
+  }
+}
+```
+<summary>Errors</summary><br>
+Authentication errors
+
+```javascript
+Status: 400,
+Content-Type: "application/json",
+Body:
+{
+    "errors": {
+        "message": "You have to log in to update post"
+    }
+}
+```
+</details>
+
+<details>
+<summary style="font-size: 18px; font-weight: 500">DELETE: Delete a post: <code>DELETE /api/posts/:post_id</code></summary><br>
+
+Response
+
+```javascript
+Status: 200,
+Content-Type: "application/json",
+Body:
+{
+  "message": "Successfully deleted",
+  "statusCode": 200
+}
+```
+
+</details>
+
+<details>
+<summary>Errors</summary><br>
+Authentication errors
+
+```javascript
+Status: 400,
+Content-Type: "application/json",
+Body:
+{
+    "errors": {
+        "message": "You're not authorized to delete this post",
+        "post": "No post found"
+    }
+}
+```
+
+---
+
+<details>
+    <summary style="font-size: 18px; font-weight: 500">READ: Get all posts: <code>GET /api/posts</code></summary><br>
+
+Response
+
+```javascript
+Status: 200,
+Content-Type: "application/json",
+Body:
+[
+    {
+      "id": 1,
+      "user_id": 1,
+      "body": "Today is a nice day for a walk."
+    },
+    {
+      "id": 1,
+      "user_id": 2,
+      "body": "Bumped into Santa today!"
+    },
+]
+```
+
+</details>
+
+<details>
+    <summary style="font-size: 18px; font-weight: 500">READ: Get posts by current user: <code>GET /api/posts/current</code></summary><br>
+
+Response
+
+```javascript
+Status: 200,
+Content-Type: "application/json",
+Body:
+[
+    {
+      "id": 1,
+      "user_id": 1,
+      "body": "Today is a nice day for a walk."
+    },
+    {
+      "id": 2,
+      "user_id": 1,
+      "body": "I feel excited for my next journey!"
+    },
+]
+```
+
+</details>
+
+<br>
+
+<details>
+    <summary style="font-size: 18px; font-weight: 500">READ: Get posts by post_id: <code>GET /api/posts/:post_id</code></summary><br>
+
+Response
+
+```javascript
+Status: 200,
+Content-Type: "application/json",
+Body:
+[
+    {
+      "id": 1,
+      "user_id": 1,
+      "body": "Today is a nice day for a walk."
+    }
+]
+```
+
+</details>
+
+<br>
+
+## Post images
+
+<details>
+<summary style="font-size: 18px; font-weight: 500">CREATE: Create an image for a post: <code>POST /api/posts/:post_id/images</code></summary><br>
+The user must be logged in to add image.
+
+Request
+
+```javascript
+Content-Type: "application/x-www-form-urlencoded",
+Body:
+{
+    "post_id": 1,
+    "image_url": "tree3.png",
+}
+```
+
+---
+
+Response
+
+```javascript
+Status: 201,
+Content-Type: "application/json",
+Body:
+{
+  "id": 1,
+  "post_id": 1,
+  "image_url": "tree3.png",
+}
+```
+
+</details>
+
+<details>
+<summary>Errors</summary><br>
+Body validation error
+
+```javascript
+Status: 400,
+Content-Type: "application/json",
+Body:
+{
+  "message": "Validation Error",
+  "statusCode": 400,
+  "errors": {
+    "image_url": "url is required",
+  }
+}
+```
+<summary>Errors</summary><br>
+Authentication errors
+
+```javascript
+Status: 400,
+Content-Type: "application/json",
+Body:
+{
+    "errors": {
+        "message": "You have to log in to add images"
+    }
+}
+```
+</details>
+
+
+
+<details>
+<summary style="font-size: 18px; font-weight: 500">READ: Get images of a post: <code>GET /api/posts/:post_id/images</code></summary><br>
+
+Response
+
+```javascript
+Status: 200,
+Content-Type: "application/json",
+Body:
+[
+    {
+      "id": 1,
+      "post_id": 1,
+      "url": "tree.png"
+    },
+    {
+      "id": 2,
+      "post_id": 1,
+      "url": "tree2.png"
+    },
+]
+```
+
+</details>
+
+<details>
+<summary style="font-size: 18px; font-weight: 500">DELETE: Delete a post's image: <code>DELETE /api/post_images/:post_image_id</code></summary><br>
+The user must be logged in to delete image.
+
+Response
+
+```javascript
+Status: 200,
+Content-Type: "application/json",
+Body:
+{
+  "message": "Successfully deleted",
+  "statusCode": 200
+}
+```
+
+</details>
+
+<details>
+<summary>Errors</summary><br>
+Authentication errors
+
+```javascript
+Status: 400,
+Content-Type: "application/json",
+Body:
+{
+    "errors": {
+        "message": "You're not authorize to delete this image"
+        "image": "No image found"
+    }
+}
+```
+</details>
+
+<br>
+
+
+## Comments
+
+<details>
+<summary style="font-size: 18px; font-weight: 500">CREATE: Leave a comment: <code>POST /api/posts/:post_id/comment</code></summary><br>
+The user must be logged in to leave comment.
+
+Request
+
+```javascript
+Content-Type: "application/x-www-form-urlencoded",
+Body:
+{
+  "comment": "I agreed with you. Let's go for a walk!"
+}
+```
+
+---
+
+Response
+
+```javascript
+Status: 201,
+Content-Type: "application/json",
+Body:
+{
+  "id": 3,
+  "post_id": 1,
+  "comment": "I agreed with you. Let's go for a walk!"
+}
+```
+
+<details>
+<summary>Errors</summary><br>
+Body validation error
+
+```javascript
+Status: 400,
+Content-Type: "application/json",
+Body:
+{
+  "message": "Validation Error",
+  "statusCode": 400,
+  "errors": {
+    "comment": "Comment is required",
+  }
+}
+```
+<summary>Errors</summary><br>
+Authentication errors
+```javascript
+Status: 400,
+Content-Type: "application/json",
+Body:
+{
+    "errors": {
+        "message": "You have to log in to leave a comment on this post"
+    }
+}
+```
+</details>
+</details>
+
