@@ -409,7 +409,6 @@ Body:
 ]
 ```
 </details>
-<br>
 <details>
     <summary style="font-size: 18px; font-weight: 500">READ: Get posts by post_id: <code>GET /api/posts/:post_id</code></summary><br>
 
