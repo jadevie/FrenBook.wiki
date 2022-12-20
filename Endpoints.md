@@ -294,8 +294,6 @@ Body:
 }
 ```
 
-</details>
-
 <details>
 <summary>Errors</summary><br>
 Body validation error
@@ -326,6 +324,7 @@ Body:
 }
 ```
 </details>
+</details>
 
 <details>
 <summary style="font-size: 18px; font-weight: 500">DELETE: Delete a post: <code>DELETE /api/posts/:post_id</code></summary><br>
@@ -341,8 +340,6 @@ Body:
   "statusCode": 200
 }
 ```
-
-</details>
 
 <details>
 <summary>Errors</summary><br>
@@ -360,6 +357,8 @@ Body:
 }
 ```
 
+</details>
+</details>
 ---
 
 <details>
@@ -468,8 +467,6 @@ Body:
 }
 ```
 
-</details>
-
 <details>
 <summary>Errors</summary><br>
 Body validation error
@@ -500,8 +497,7 @@ Body:
 }
 ```
 </details>
-
-
+</details>
 
 <details>
 <summary style="font-size: 18px; font-weight: 500">READ: Get images of a post: <code>GET /api/posts/:post_id/images</code></summary><br>
@@ -544,8 +540,6 @@ Body:
 }
 ```
 
-</details>
-
 <details>
 <summary>Errors</summary><br>
 Authentication errors
@@ -561,6 +555,7 @@ Body:
     }
 }
 ```
+</details>
 </details>
 
 <br>
@@ -627,4 +622,3 @@ Body:
 ```
 </details>
 </details>
-
