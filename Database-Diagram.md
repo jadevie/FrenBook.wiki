@@ -1,1 +1,1 @@
-<img width="1072" alt="FriendBook-db-schema" src="https://user-images.githubusercontent.com/106051387/208718823-021468b5-a866-4edc-a90e-b9f731ec3ae8.png">
+<img width="952" alt="FriendBook-db-diagram" src="https://user-images.githubusercontent.com/106051387/208745206-09b093fc-b781-4883-9ddb-bbd3276c3e1c.png">
