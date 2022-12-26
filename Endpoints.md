@@ -606,6 +606,7 @@ Body:
 ```
 <summary>Errors</summary><br>
 Authentication errors
+
 ```javascript
 Status: 400,
 Content-Type: "application/json",
@@ -617,4 +618,185 @@ Body:
 }
 ```
 </details>
+</details>
+
+<details>
+<summary style="font-size: 18px; font-weight: 500">UPDATE: Edit a comment: <code>PUT /api/comments/:comment_id</code></summary><br>
+The user must be logged in and owned the comment in order to edit it.
+
+Request
+
+```javascript
+Content-Type: "application/x-www-form-urlencoded",
+Body:
+{
+  "comment": "I agreed with you. Let's go for a walk!"
+}
+```
+
+---
+
+Response
+
+```javascript
+Status: 201,
+Content-Type: "application/json",
+Body:
+{
+  "id": 3,
+  "post_id": 1,
+  "comment": "I agreed with you. Let's go for a walk!"
+}
+```
+
+<details>
+<summary>Errors</summary><br>
+Body validation error
+
+```javascript
+Status: 400,
+Content-Type: "application/json",
+Body:
+{
+  "message": "Validation Error",
+  "statusCode": 400,
+  "errors": {
+    "comment": "Comment is required",
+  }
+}
+```
+<summary>Errors</summary><br>
+Authentication errors
+
+```javascript
+Status: 400,
+Content-Type: "application/json",
+Body:
+{
+    "errors": {
+        "message": "You have to log in to leave a comment on this post"
+    }
+}
+```
+
+```javascript
+Status: 400,
+Content-Type: "application/json",
+Body:
+{
+    "errors": {
+        "message": "You're not authorized to edit this comment"
+    }
+}
+```
+
+```javascript
+Status: 404,
+Content-Type: "application/json",
+Body:
+{
+    "errors": {
+        "message": "Comment couldn't be found"
+    }
+}
+```
+</details>
+</details>
+
+<details>
+<summary style="font-size: 18px; font-weight: 500">DELETE: Delete a comment: <code>DELETE /api/comments/:comment_id</code></summary><br>
+The user must be logged in and owned the comment in order to to delete it.
+
+Response
+
+```javascript
+Status: 200,
+Content-Type: "application/json",
+Body:
+{
+  "message": "Successfully deleted",
+  "statusCode": 200
+}
+```
+
+<details>
+<summary>Errors</summary><br>
+Authentication errors
+
+```javascript
+Status: 400,
+Content-Type: "application/json",
+Body:
+{
+    "errors": {
+        "message": "You're not authorize to delete this comment"
+    }
+}
+```
+
+```javascript
+Status: 400,
+Content-Type: "application/json",
+Body:
+{
+    "errors": {
+        "message": "Comment couldn't be found"
+    }
+}
+```
+</details>
+</details>
+
+---
+
+<details>
+    <summary style="font-size: 18px; font-weight: 500">READ: Get comments by post_id: <code>GET /api/posts/:post_id/comments</code></summary><br>
+
+Response
+
+```javascript
+Status: 200,
+Content-Type: "application/json",
+Body:
+[
+    {
+      "id": 1,
+      "user_id": 1,
+      "post_id": 1,
+      "body": "Yes. I love this season."
+    },
+    {
+      "id": 2,
+      "user_id": 2,
+      "post_id": 1,
+      "body": "Totally true!"
+    },
+]
+```
+</details>
+
+<details>
+    <summary style="font-size: 18px; font-weight: 500">READ: Get comments by user_id: <code>GET /api/posts/:post_id/comments</code></summary><br>
+
+Response
+
+```javascript
+Status: 200,
+Content-Type: "application/json",
+Body:
+[
+    {
+      "id": 1,
+      "user_id": 1,
+      "post_id": 1,
+      "body": "Yes. I love this season."
+    },
+    {
+      "id": 2,
+      "user_id": 1,
+      "post_id": 2,
+      "body": "Isn't it so cool?"
+    },
+]
+```
 </details>
