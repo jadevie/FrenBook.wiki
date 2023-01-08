@@ -434,7 +434,7 @@ Body:
 ## Post images
 
 <details>
-<summary style="font-size: 18px; font-weight: 500">CREATE: Create an image for a post: <code>POST /api/posts/:post_id/images</code></summary><br>
+<summary style="font-size: 18px; font-weight: 500">CREATE: Create an image for a post: <code>POST /api/posts/:post_id/images/new</code></summary><br>
 The user must be logged in to add image.
 
 Request
