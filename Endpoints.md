@@ -560,7 +560,7 @@ Body:
 ## Comments
 
 <details>
-<summary style="font-size: 18px; font-weight: 500">CREATE: Leave a comment: <code>POST /api/posts/:post_id/comment</code></summary><br>
+<summary style="font-size: 18px; font-weight: 500">CREATE: Leave a comment: <code>POST /api/posts/:post_id/comments</code></summary><br>
 The user must be logged in to leave comment.
 
 Request
