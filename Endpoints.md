@@ -800,3 +800,90 @@ Body:
 ]
 ```
 </details>
+
+## Likes
+
+<details>
+<summary style="font-size: 18px; font-weight: 500">CREATE: Like a post: <code>POST /api/posts/:post_id/likes</code></summary><br>
+The user must be logged in to like a post.
+
+Response
+
+```javascript
+Status: 201,
+Content-Type: "application/json",
+Body:
+ {
+    "id": 1,
+    "post_id": 7,
+    "user_id": 4
+}
+```
+</details>
+
+
+<details>
+<summary style="font-size: 18px; font-weight: 500">DELETE: Remove a like: <code>DELETE /api/posts/:post_id/delete</code></summary><br>
+The user must be logged in and owned the like in order to to delete it.
+
+Response
+
+```javascript
+Status: 200,
+Content-Type: "application/json",
+Body:
+{
+  "message": "Like removed",
+  "statusCode": 200
+}
+```
+
+<details>
+<summary>Errors</summary><br>
+
+```javascript
+Status: 400,
+Content-Type: "application/json",
+Body:
+{
+    "errors": {
+        "message" : "You already liked this post"
+    }
+}
+```
+
+```javascript
+Status: 400,
+Content-Type: "application/json",
+Body:
+{
+    "errors": {
+        "message": "Post couldn't be found"
+    }
+}
+```
+
+```javascript
+Status: 400,
+Content-Type: "application/json",
+Body:
+{
+    "errors": {
+        "message":  "You have to like it first before removing your like"
+    }
+}
+```
+
+```javascript
+Status: 400,
+Content-Type: "application/json",
+Body:
+{
+    "errors": {
+        "message":  "You already liked this post"
+    }
+}
+```
+</details>
+</details>
+
