@@ -44,7 +44,13 @@
 * I would want to be able to update my post and delete it as I want to
 
 ---
+### Post Image
+As a logged in uder, I want to be able to add an image to my post and update/delete it anytime.
+
+---
 ### Comment
 As a logged in user, I want to be able to see all the comments in the post. I can be able to comment, edit my comment and delete it anytime I want.
 
 ---
+### Like
+As a logged in user, I want to be able to like a post or remove the like anytime I want.
